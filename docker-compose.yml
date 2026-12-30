@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: agrivision-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agrivision
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - agrivision_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agrivision"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  agrivision_pgdata:

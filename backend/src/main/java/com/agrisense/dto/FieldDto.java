@@ -1,0 +1,41 @@
+package com.agrisense.dto;
+
+import com.agrisense.entity.FieldStatus;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class FieldDto {
+
+    private Long id;
+
+    @NotBlank
+    private String name;
+
+    private Double areaAcres;
+    private String cropType;
+    private String previousCrop;
+    private FieldStatus status;
+    private Double latitude;
+    private Double longitude;
+    private String boundaryGeoJson;
+    private String soilType;
+    private Double soilPh;
+    private Double nitrogenKgHa;
+    private Double phosphorusKgHa;
+    private Double potassiumKgHa;
+    private String waterAvailability;
+    private String irrigationType;
+
+    @NotNull
+    private Long farmId;
+
+    private String farmName;
+}

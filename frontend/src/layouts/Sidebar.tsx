@@ -79,7 +79,7 @@ interface SidebarProps {
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const { user, logout } = useAuth()
-  const { isTelugu, t } = useLanguage()
+  const { lang, setLang, isTelugu, t } = useLanguage()
   const navigate = useNavigate()
   const alertCount = useAlertCount()
 
@@ -180,6 +180,31 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         </nav>
 
         <div className="border-t border-white/8 p-4">
+          <div className="mb-3 rounded-lg bg-white/5 p-1 ring-1 ring-white/10">
+            <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wide text-white/45">
+              {t('Language / భాష', 'భాష / Language')}
+            </p>
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded-md py-1.5 text-xs font-semibold transition ${
+                  lang === 'en' ? 'bg-brand-600 text-white shadow-sm' : 'text-white/65 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('te')}
+                className={`rounded-md py-1.5 text-xs font-semibold transition ${
+                  lang === 'te' ? 'bg-brand-600 text-white shadow-sm' : 'text-white/65 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                తెలుగు
+              </button>
+            </div>
+          </div>
           <div className="mb-3 flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2.5 ring-1 ring-white/5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">
               {(user?.fullName || 'F').charAt(0).toUpperCase()}

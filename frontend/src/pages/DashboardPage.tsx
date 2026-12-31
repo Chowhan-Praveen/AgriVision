@@ -43,7 +43,7 @@ const demoFields: Field[] = [
 ]
 
 export default function DashboardPage() {
-  const { t } = useLanguage()
+  const { lang, setLang, t } = useLanguage()
   const [stats, setStats] = useState<DashboardStats>(demoStats)
   const [fields, setFields] = useState<Field[]>(demoFields)
   const [weather, setWeather] = useState<WeatherResponse>()
@@ -77,6 +77,37 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-5">
+      {/* Post-login Language Selection Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50/80 px-4 py-3">
+        <p className="text-sm font-medium text-brand-900">
+          {t('Choose your language / మీ భాషను ఎంచుకోండి:', 'మీ భాషను ఎంచుకోండి / Choose your language:')}
+        </p>
+        <div className="inline-flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLang('en')}
+            className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
+              lang === 'en'
+                ? 'bg-brand-700 text-white shadow-sm'
+                : 'border border-brand-300 bg-white text-brand-800 hover:bg-brand-100'
+            }`}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('te')}
+            className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
+              lang === 'te'
+                ? 'bg-brand-700 text-white shadow-sm'
+                : 'border border-brand-300 bg-white text-brand-800 hover:bg-brand-100'
+            }`}
+          >
+            తెలుగు (Telugu)
+          </button>
+        </div>
+      </div>
+
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {loading ? (

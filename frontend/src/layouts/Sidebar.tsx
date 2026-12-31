@@ -24,46 +24,51 @@ import {
   Leaf,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { useAlertCount } from '../hooks/useAlertCount'
 
-const dashboardLink = { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard }
+const dashboardLink = { to: '/dashboard', label: 'Dashboard', labelTe: 'డాష్‌బోర్డ్', icon: LayoutDashboard }
 
 const navGroups = [
   {
     label: 'Farm Operations',
+    labelTe: 'వ్యవసాయ పనులు',
     items: [
-      { to: '/farmer-hub', label: 'Farmer Guide & Plan', icon: Compass },
-      { to: '/farms', label: 'My Farms', icon: MapPinned },
-      { to: '/fields', label: 'Fields', icon: Layers },
-      { to: '/crop-management', label: 'Crop Management', icon: Sprout },
-      { to: '/field-monitoring', label: 'Field Monitoring', icon: Activity },
-      { to: '/irrigation', label: 'Irrigation Management', icon: Droplets },
+      { to: '/farmer-hub', label: 'Farmer Guide & Plan', labelTe: 'రైతు గైడ్ & పంట ప్రణాళిక', icon: Compass },
+      { to: '/farms', label: 'My Farms', labelTe: 'నా పొలాలు', icon: MapPinned },
+      { to: '/fields', label: 'Fields', labelTe: 'క్షేత్రాలు', icon: Layers },
+      { to: '/crop-management', label: 'Crop Management', labelTe: 'పంట నిర్వహణ', icon: Sprout },
+      { to: '/field-monitoring', label: 'Field Monitoring', labelTe: 'క్షేత్ర పర్యవేక్షణ', icon: Activity },
+      { to: '/irrigation', label: 'Irrigation Management', labelTe: 'నీటిపారుదల', icon: Droplets },
     ],
   },
   {
     label: 'Intelligence',
+    labelTe: 'తెలివైన విశ్లేషణ',
     items: [
-      { to: '/crop-mapping', label: 'Crop Mapping (GIS)', icon: Map },
-      { to: '/crop-recommendations', label: 'Crop Recommendation', icon: Sparkles },
-      { to: '/assistant', label: 'AI Assistant (EN/TE)', icon: Bot },
-      { to: '/ai-disease-detection', label: 'AI Disease Detection', icon: ScanSearch },
-      { to: '/crop-predictions', label: 'Yield Predictions', icon: LineChart },
-      { to: '/weather', label: 'Weather & Forecast', icon: CloudSun },
-      { to: '/market-prices', label: 'Market Prices', icon: TrendingUp },
+      { to: '/crop-mapping', label: 'Crop Mapping (GIS)', labelTe: 'పంట మ్యాపింగ్ (GIS)', icon: Map },
+      { to: '/crop-recommendations', label: 'Crop Recommendation', labelTe: 'పంట సూచన', icon: Sparkles },
+      { to: '/assistant', label: 'AI Assistant (EN/TE)', labelTe: 'AI సహాయకుడు (తెలుగు)', icon: Bot },
+      { to: '/ai-disease-detection', label: 'AI Disease Detection', labelTe: 'తెగులు గుర్తింపు', icon: ScanSearch },
+      { to: '/crop-predictions', label: 'Yield Predictions', labelTe: 'దిగుబడి అంచనా', icon: LineChart },
+      { to: '/weather', label: 'Weather & Forecast', labelTe: 'వాతావరణం', icon: CloudSun },
+      { to: '/market-prices', label: 'Market Prices', labelTe: 'మార్కెట్ ధరలు', icon: TrendingUp },
     ],
   },
   {
     label: 'Workspace',
+    labelTe: 'ఇతర వివరాలు',
     items: [
-      { to: '/alerts', label: 'Alerts & Notifications', icon: Bell, badge: true },
-      { to: '/reports', label: 'Reports', icon: FileBarChart },
-      { to: '/messages', label: 'Messages', icon: MessageSquare },
-      { to: '/community', label: 'Community', icon: Users },
+      { to: '/alerts', label: 'Alerts & Notifications', labelTe: 'హెచ్చరికలు', icon: Bell, badge: true },
+      { to: '/reports', label: 'Reports', labelTe: 'నివేదికలు', icon: FileBarChart },
+      { to: '/messages', label: 'Messages', labelTe: 'సందేశాలు', icon: MessageSquare },
+      { to: '/community', label: 'Community', labelTe: 'రైతు సంఘం', icon: Users },
     ],
   },
   {
     label: 'System',
-    items: [{ to: '/settings', label: 'Settings', icon: Settings }],
+    labelTe: 'సెట్టింగ్‌లు',
+    items: [{ to: '/settings', label: 'Settings', labelTe: 'సెట్టింగ్‌లు', icon: Settings }],
   },
 ]
 
@@ -74,6 +79,7 @@ interface SidebarProps {
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const { user, logout } = useAuth()
+  const { isTelugu, t } = useLanguage()
   const navigate = useNavigate()
   const alertCount = useAlertCount()
 
@@ -139,14 +145,14 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
               }
             >
               <DashboardIcon className="h-[17px] w-[17px] shrink-0 opacity-90" strokeWidth={1.75} />
-              <span className="flex-1">{dashboardLink.label}</span>
+              <span className="flex-1">{isTelugu ? dashboardLink.labelTe : dashboardLink.label}</span>
             </NavLink>
           </div>
           {navGroups.map((group) => (
             <div key={group.label}>
-              <p className="section-label mb-2 px-3">{group.label}</p>
+              <p className="section-label mb-2 px-3">{isTelugu ? group.labelTe : group.label}</p>
               <div className="space-y-0.5">
-                {group.items.map(({ to, label, icon: Icon, badge }) => (
+                {group.items.map(({ to, label, labelTe, icon: Icon, badge }) => (
                   <NavLink
                     key={to}
                     to={to}
@@ -160,7 +166,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                     }
                   >
                     <Icon className="h-[17px] w-[17px] shrink-0 opacity-90" strokeWidth={1.75} />
-                    <span className="flex-1">{label}</span>
+                    <span className="flex-1">{isTelugu ? labelTe : label}</span>
                     {badge && alertCount > 0 && (
                       <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold">
                         {alertCount > 9 ? '9+' : alertCount}
@@ -180,7 +186,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{displayName}</p>
-              <p className="truncate text-[11px] text-white/45">Farmer</p>
+              <p className="truncate text-[11px] text-white/45">{t('Farmer', 'రైతు')}</p>
             </div>
           </div>
           <button
@@ -189,7 +195,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
             className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-red-500/15 hover:text-red-200"
           >
             <LogOut className="h-3.5 w-3.5" />
-            Log Out
+            {t('Log Out', 'లాగ్ అవుట్')}
           </button>
         </div>
       </aside>

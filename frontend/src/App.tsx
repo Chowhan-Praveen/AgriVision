@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { LanguageProvider } from './context/LanguageContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { ToastProvider } from './context/ToastContext'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -39,7 +40,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ThemeProvider>
-        <AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
           <ToastProvider>
           <Routes>
             {/* Public marketing site */}
@@ -94,6 +96,7 @@ export default function App() {
           </Routes>
         </ToastProvider>
       </AuthProvider>
+      </LanguageProvider>
       </ThemeProvider>
     </BrowserRouter>
   )

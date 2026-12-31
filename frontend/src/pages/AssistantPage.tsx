@@ -4,6 +4,7 @@ import { Button, Card, PageHeader } from '../components/ui'
 import { DataSourceBadge } from '../components/DataSourceBadge'
 import { api } from '../services/api'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { useToast } from '../context/ToastContext'
 
 interface ChatMsg {
@@ -23,8 +24,8 @@ const QUICK_PROMPTS = [
 
 export default function AssistantPage() {
   const { user } = useAuth()
+  const { lang: language, setLang: setLanguage } = useLanguage()
   const { toast } = useToast()
-  const [language, setLanguage] = useState<'en' | 'te'>(user?.preferredLanguage === 'te' ? 'te' : 'en')
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [messages, setMessages] = useState<ChatMsg[]>([

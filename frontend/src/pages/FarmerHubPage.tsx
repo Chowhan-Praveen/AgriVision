@@ -15,6 +15,7 @@ import {
 import { Button, Card, Input, PageHeader } from '../components/ui'
 import { DataSourceBadge } from '../components/DataSourceBadge'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { useToast } from '../context/ToastContext'
 import { api } from '../services/api'
 import {
@@ -71,6 +72,7 @@ function FlyTo({ center }: { center: [number, number] }) {
 
 export default function FarmerHubPage() {
   const { user } = useAuth()
+  const { t, cropName: trCrop, soilName: trSoil } = useLanguage()
   const { toast } = useToast()
 
   const initialState = INDIA_STATES.find((s) => s.name === user?.state) || INDIA_STATES[0]
@@ -251,20 +253,23 @@ export default function FarmerHubPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <PageHeader
-          title="Farmer Guide & Complete Crop Plan"
-          subtitle="Select your State, District, Mandal, Village, Soil Type & Acres → get crop recommendations, crop mapping, market prices across districts, and disease solutions"
+          title={t('Farmer Guide & Complete Crop Plan', 'రైతు గైడ్ & పూర్తి పంట ప్రణాళిక')}
+          subtitle={t(
+            'Select your State, District, Mandal, Village, Soil Type & Acres → get crop recommendations, crop mapping, market prices across districts, and disease solutions',
+            'మీ రాష్ట్రం, జిల్లా, మండలం, గ్రామం, నేల రకం & ఎకరాలు ఎంచుకోండి → పంట సూచనలు, పంట మ్యాపింగ్, మార్కెట్ ధరలు మరియు తెగులు నివారణ వివరాలు పొందండి'
+          )}
         />
         <DataSourceBadge
           source={dataMode === 'API' ? 'MODEL_INFERENCE' : 'DEMO'}
-          label={dataMode === 'API' ? 'CONNECTED TO LIVE STACK' : 'LOCAL PREVIEW'}
+          label={dataMode === 'API' ? t('CONNECTED TO LIVE STACK', 'లైవ్ డేటా కనెక్ట్ అయింది') : t('LOCAL PREVIEW', 'లోకల్ ప్రివ్యూ')}
         />
       </div>
 
       {/* Step 1: Farmer Location & Land Details */}
-      <Card title="Step 1 — Enter Your Farm Location, Soil & Land Area">
+      <Card title={t('Step 1 — Enter Your Farm Location, Soil & Land Area', 'దశ 1 — మీ పొలం ప్రాంతం, నేల రకం & ఎకరాలు ఎంచుకోండి')}>
         <form onSubmit={generatePlan} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">State</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('State', 'రాష్ట్రం')}</label>
             <select
               value={stateName}
               onChange={(e) => handleStateChange(e.target.value)}
@@ -277,7 +282,7 @@ export default function FarmerHubPage() {
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">
-              District ({selectedState.districts.length} available)
+              {t(`District (${selectedState.districts.length} available)`, `జిల్లా (${selectedState.districts.length} జిల్లాలు)`)}
             </label>
             <select
               value={districtName}
@@ -291,7 +296,7 @@ export default function FarmerHubPage() {
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">
-              Mandal / Subdistrict
+              {t('Mandal / Subdistrict', 'మండలం / ఉప జిల్లా')}
             </label>
             <select
               value={mandalName}
@@ -304,7 +309,7 @@ export default function FarmerHubPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Village</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Village', 'గ్రామం')}</label>
             <select
               value={villageName}
               onChange={(e) => setVillageName(e.target.value)}
@@ -317,19 +322,19 @@ export default function FarmerHubPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Soil Type</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Soil Type', 'నేల రకం')}</label>
             <select
               value={soilType}
               onChange={(e) => setSoilType(e.target.value)}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
             >
               {SOIL_TYPES.map((st) => (
-                <option key={st} value={st}>{st}</option>
+                <option key={st} value={st}>{trSoil(st)}</option>
               ))}
             </select>
           </div>
           <Input
-            label="Land Area (Acres)"
+            label={t('Land Area (Acres)', 'భూమి విస్తీర్ణం (ఎకరాలు)')}
             type="number"
             min="0.1"
             step="0.1"
@@ -337,38 +342,38 @@ export default function FarmerHubPage() {
             onChange={(e) => setAcres(e.target.value)}
           />
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Season</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Season', 'సీజన్')}</label>
             <select
               value={season}
               onChange={(e) => setSeason(e.target.value)}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
             >
-              <option value="Kharif">Kharif (Jun–Nov)</option>
-              <option value="Rabi">Rabi (Nov–Apr)</option>
-              <option value="Zaid">Zaid (Mar–Jun)</option>
+              <option value="Kharif">{t('Kharif (Jun–Nov)', 'ఖరీఫ్ (జూన్–నవంబర్)')}</option>
+              <option value="Rabi">{t('Rabi (Nov–Apr)', 'రబీ (నవంబర్–ఏప్రిల్)')}</option>
+              <option value="Zaid">{t('Zaid (Mar–Jun)', 'జాయద్ (మార్చి–జూన్)')}</option>
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Water Availability</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Water Availability', 'నీటి లభ్యత')}</label>
             <select
               value={waterAvailability}
               onChange={(e) => setWaterAvailability(e.target.value)}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
             >
-              <option value="LOW">Low (Rainfed)</option>
-              <option value="MEDIUM">Medium (Borewell)</option>
-              <option value="HIGH">High (Canal / Tank)</option>
+              <option value="LOW">{t('Low (Rainfed)', 'తక్కువ (వర్షాధారం)')}</option>
+              <option value="MEDIUM">{t('Medium (Borewell)', 'మధ్యస్థం (బోరు)')}</option>
+              <option value="HIGH">{t('High (Canal / Tank)', 'ఎక్కువ (కాలువ / చెరువు)')}</option>
             </select>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-1">
             <p className="text-xs text-gray-500">
               <MapPin className="mr-1 inline h-3.5 w-3.5 text-brand-600" />
-              Selected: <strong>{villageName}, {mandalName} mandal, {districtName}, {stateName}</strong> · {acres} acres · {soilType} soil
+              {t('Selected:', 'ఎంచుకున్నది:')} <strong>{villageName}, {mandalName}, {districtName}, {stateName}</strong> · {acres} {t('acres', 'ఎకరాలు')} · {trSoil(soilType)}
             </p>
             <Button type="submit" loading={loading} size="lg">
               <Sparkles className="mr-1.5 h-4 w-4" />
-              Get Crop Plan, Map &amp; Market Prices
+              {t('Get Crop Plan, Map & Market Prices', 'పంట ప్రణాళిక, మ్యాప్ & మార్కెట్ ధరలు చూడండి')}
             </Button>
           </div>
         </form>
@@ -380,9 +385,11 @@ export default function FarmerHubPage() {
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
               <Sprout className="h-5 w-5 text-emerald-600" />
-              Step 2 — Recommended Crops for Your Farm
+              {t('Step 2 — Recommended Crops for Your Farm', 'దశ 2 — మీ పొలానికి సూచించిన పంటలు')}
             </h2>
-            <span className="text-xs text-gray-500">Click any crop to inspect prices &amp; disease solutions</span>
+            <span className="text-xs text-gray-500">
+              {t('Click any crop to inspect prices & disease solutions', 'ధరలు & తెగులు నివారణ చూడడానికి పంటపై క్లిక్ చేయండి')}
+            </span>
           </div>
           <div className="grid gap-4 lg:grid-cols-3">
             {recommendations.map((rec, idx) => {
@@ -402,19 +409,21 @@ export default function FarmerHubPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase text-emerald-700">#{idx + 1} Recommended</span>
+                    <span className="text-xs font-bold uppercase text-emerald-700">
+                      #{idx + 1} {t('Recommended', 'సూచన')}
+                    </span>
                     <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-                      {rec.suitabilityScore}% match
+                      {rec.suitabilityScore}% {t('match', 'సరిపోతుంది')}
                     </span>
                   </div>
                   <p className="mt-1 text-lg font-bold text-gray-900 dark:text-white">
-                    {rec.cropName} {rec.localNameTe && `(${rec.localNameTe})`}
+                    {trCrop(rec.cropName)}
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div><span className="text-gray-500">Est. Yield:</span> <strong>{rec.estimatedTotalYieldQtl} qtl</strong></div>
-                    <div><span className="text-gray-500">Water:</span> <strong>{rec.waterRequirements}</strong></div>
-                    <div><span className="text-gray-500">Est. Cost:</span> <strong>₹{rec.estimatedProductionCostInr.toLocaleString('en-IN')}</strong></div>
-                    <div><span className="text-gray-500">Est. Profit:</span> <strong className="text-emerald-700">₹{rec.estimatedNetProfitInr.toLocaleString('en-IN')}</strong></div>
+                    <div><span className="text-gray-500">{t('Est. Yield:', 'దిగుబడి:')}</span> <strong>{rec.estimatedTotalYieldQtl} {t('qtl', 'క్విం')}</strong></div>
+                    <div><span className="text-gray-500">{t('Water:', 'నీరు:')}</span> <strong>{rec.waterRequirements}</strong></div>
+                    <div><span className="text-gray-500">{t('Est. Cost:', 'ఖర్చు:')}</span> <strong>₹{rec.estimatedProductionCostInr.toLocaleString('en-IN')}</strong></div>
+                    <div><span className="text-gray-500">{t('Est. Profit:', 'లాభం:')}</span> <strong className="text-emerald-700">₹{rec.estimatedNetProfitInr.toLocaleString('en-IN')}</strong></div>
                   </div>
                   <ul className="mt-3 space-y-1 text-[11px] text-gray-600 dark:text-gray-300">
                     {rec.explanation.slice(0, 2).map((ex) => (
@@ -434,8 +443,8 @@ export default function FarmerHubPage() {
       {/* Step 3: Crop Mapping Across Farmer's District & All 33 Telangana Districts */}
       <div className="grid gap-6 lg:grid-cols-3">
         <Card
-          title={`Crop Mapping — All 33 Telangana Districts (Click any district)`}
-          action={<DataSourceBadge source="DEMO" label="REGIONAL MAP" />}
+          title={t('Crop Mapping — All 33 Telangana Districts (Click any district)', 'పంట మ్యాపింగ్ — తెలంగాణ 33 జిల్లాలు (జిల్లాపై క్లిక్ చేయండి)')}
+          action={<DataSourceBadge source="DEMO" label={t('REGIONAL MAP', 'ప్రాంతీయ మ్యాప్')} />}
           className="lg:col-span-2"
         >
           <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800">
@@ -492,38 +501,38 @@ export default function FarmerHubPage() {
           </div>
         </Card>
 
-        <Card title={`District Details — ${inspectDistrict.name}`}>
+        <Card title={t(`District Details — ${inspectDistrict.name}`, `జిల్లా వివరాలు — ${inspectDistrict.name}`)}>
           <div className="space-y-3 text-xs">
             <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950/40">
-              <p className="font-semibold text-emerald-800 dark:text-emerald-300">Dominant Crops Grown</p>
+              <p className="font-semibold text-emerald-800 dark:text-emerald-300">{t('Dominant Crops Grown', 'ప్రధానంగా పండించే పంటలు')}</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {inspectDistrict.dominantCrops.map((c) => (
                   <span key={c} className="rounded-full bg-white px-2.5 py-0.5 font-semibold text-gray-800 shadow-sm">
-                    {c}
+                    {trCrop(c)}
                   </span>
                 ))}
               </div>
             </div>
             <div>
-              <p className="mb-1 font-semibold text-gray-600 dark:text-gray-300">Common Soil Types</p>
-              <p>{inspectDistrict.soilTypes.join(', ')}</p>
+              <p className="mb-1 font-semibold text-gray-600 dark:text-gray-300">{t('Common Soil Types', 'సాధారణ నేల రకాలు')}</p>
+              <p>{inspectDistrict.soilTypes.map(trSoil).join(', ')}</p>
             </div>
             <div>
               <p className="mb-1.5 font-semibold text-gray-600 dark:text-gray-300">
-                Mandals / Subdistricts &amp; Villages ({inspectDistrict.mandals.length})
+                {t(`Mandals / Subdistricts & Villages (${inspectDistrict.mandals.length})`, `మండలాలు & గ్రామాలు (${inspectDistrict.mandals.length})`)}
               </p>
               <div className="max-h-52 space-y-2 overflow-y-auto pr-1">
                 {inspectDistrict.mandals.map((m) => (
                   <div key={m.name} className="rounded-lg border border-gray-100 p-2 dark:border-gray-800">
                     <p className="font-semibold">{m.name}</p>
-                    <p className="text-[11px] text-gray-500">Villages: {m.villages.join(', ')}</p>
+                    <p className="text-[11px] text-gray-500">{t('Villages:', 'గ్రామాలు:')} {m.villages.join(', ')}</p>
                   </div>
                 ))}
               </div>
             </div>
             <Link to="/crop-mapping" className="block">
               <Button variant="outline" className="w-full" size="sm">
-                Open 5-Year Historical Crop Mapping
+                {t('Open 5-Year Historical Crop Mapping', '5 ఏళ్ల పంట చరిత్ర మ్యాపింగ్ చూడండి')}
               </Button>
             </Link>
           </div>
@@ -533,22 +542,24 @@ export default function FarmerHubPage() {
       {/* Step 4: Market Prices Across Districts */}
       {planReady && marketRows.length > 0 && (
         <Card
-          title={`Step 3 — Market Prices Across Districts for ${selectedCrop}`}
-          action={<DataSourceBadge source="DEMO" label="TRANSPORT-AWARE NET RETURN" />}
+          title={t(`Step 3 — Market Prices Across Districts for ${selectedCrop}`, `దశ 3 — ${trCrop(selectedCrop)} కు జిల్లాల వారీగా మార్కెట్ ధరలు`)}
+          action={<DataSourceBadge source="DEMO" label={t('TRANSPORT-AWARE NET RETURN', 'రవాణా ఖర్చు పోగా నికర లాభం')} />}
         >
           {marketRows[0] && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30">
               <div className="flex items-center gap-2.5">
                 <Award className="h-6 w-6 text-emerald-700" />
                 <div>
-                  <p className="text-[11px] font-bold uppercase text-emerald-700">Best Practical Mandi (Highest Net Profit)</p>
+                  <p className="text-[11px] font-bold uppercase text-emerald-700">
+                    {t('Best Practical Mandi (Highest Net Profit)', 'ఉత్తమ మార్కెట్ (అత్యధిక నికర లాభం)')}
+                  </p>
                   <p className="font-bold text-gray-900 dark:text-white">
                     {marketRows[0].marketName} ({marketRows[0].district}) — {marketRows[0].roadDistanceKm} km
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xs text-gray-500">Net Return after Transport</p>
+                <p className="text-xs text-gray-500">{t('Net Return after Transport', 'రవాణా ఖర్చు పోగా నికర ఆదాయం')}</p>
                 <p className="text-xl font-extrabold text-emerald-700">₹{marketRows[0].netReturnInr.toLocaleString('en-IN')}</p>
               </div>
             </div>
@@ -557,13 +568,13 @@ export default function FarmerHubPage() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-gray-200 text-gray-500">
                 <tr>
-                  <th className="py-2 pr-3">Rank</th>
-                  <th className="py-2 pr-3">District / Mandi</th>
-                  <th className="py-2 pr-3">Distance</th>
-                  <th className="py-2 pr-3">Modal Price (₹/qtl)</th>
-                  <th className="py-2 pr-3">Gross Revenue</th>
-                  <th className="py-2 pr-3">Transport &amp; Fees</th>
-                  <th className="py-2 font-semibold">Net Return</th>
+                  <th className="py-2 pr-3">{t('Rank', 'ర్యాంక్')}</th>
+                  <th className="py-2 pr-3">{t('District / Mandi', 'జిల్లా / మార్కెట్')}</th>
+                  <th className="py-2 pr-3">{t('Distance', 'దూరం')}</th>
+                  <th className="py-2 pr-3">{t('Modal Price (₹/qtl)', 'ధర (₹/క్వింటాల్)')}</th>
+                  <th className="py-2 pr-3">{t('Gross Revenue', 'మొత్తం ఆదాయం')}</th>
+                  <th className="py-2 pr-3">{t('Transport & Fees', 'రవాణా ఖర్చు')}</th>
+                  <th className="py-2 font-semibold">{t('Net Return', 'నికర లాభం')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -597,19 +608,23 @@ export default function FarmerHubPage() {
 
       {/* Step 5: Disease Prediction & Solutions */}
       <Card
-        title={`Step 4 — Disease Prediction & Solutions for ${selectedCrop}`}
+        title={t(`Step 4 — Disease Prediction & Solutions for ${selectedCrop}`, `దశ 4 — ${trCrop(selectedCrop)} తెగులు అంచనా & నివారణ`)}
         action={
           <Link to="/ai-disease-detection">
             <Button variant="outline" size="sm">
               <ScanSearch className="mr-1.5 h-3.5 w-3.5" />
-              Scan Leaf Photo
+              {t('Scan Leaf Photo', 'ఆకు ఫోటో స్కాన్')}
             </Button>
           </Link>
         }
       >
         <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
           <AlertTriangle className="mr-1.5 inline h-3.5 w-3.5" />
-          <strong>Advisory:</strong> Weather-based risks are estimates, not confirmed diagnoses. Confirm symptoms with your Mandal Agricultural Officer before applying chemicals.
+          <strong>{t('Advisory:', 'సూచన:')}</strong>{' '}
+          {t(
+            'Weather-based risks are estimates, not confirmed diagnoses. Confirm symptoms with your Mandal Agricultural Officer before applying chemicals.',
+            'వాతావరణ ఆధారిత తెగులు అంచనాలు మాత్రమే. మందులు పిచికారీ చేసే ముందు మీ మండల వ్యవసాయ అధికారిని సంప్రదించండి.'
+          )}
         </div>
 
         {diseaseRisks.length > 0 && (

@@ -3,6 +3,7 @@ import { Circle, GeoJSON, MapContainer, TileLayer, useMap } from 'react-leaflet'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Card, PageHeader, Skeleton } from '../components/ui'
 import { DataSourceBadge } from '../components/DataSourceBadge'
+import { useLanguage } from '../context/LanguageContext'
 import { api } from '../services/api'
 
 interface DistrictInfo {
@@ -45,6 +46,7 @@ function Recenter({ center }: { center: [number, number] }) {
 }
 
 export default function CropMappingPage() {
+  const { t, cropName: trCrop, seasonName: trSeason } = useLanguage()
   const [districts, setDistricts] = useState<DistrictInfo[]>([
     { name: 'Warangal', mandals: ['Hanamkonda'], lat: 17.9689, lon: 79.5941 },
     { name: 'Nalgonda', mandals: ['Miryalaguda'], lat: 17.0575, lon: 79.2684 },
@@ -104,12 +106,15 @@ export default function CropMappingPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <PageHeader
-          title="Crop Mapping & Historical Analysis"
-          subtitle="Telangana pilot regions — satellite crop polygons, nearby radius filter, and 5-year historical comparison"
+          title={t('Crop Mapping & Historical Analysis', 'పంట మ్యాపింగ్ & చరిత్ర విశ్లేషణ')}
+          subtitle={t(
+            'Telangana pilot regions — satellite crop polygons, nearby radius filter, and 5-year historical comparison',
+            'తెలంగాణ జిల్లాలు — శాటిలైట్ పంట మ్యాపింగ్, సమీప పంటలు మరియు 5 ఏళ్ల చరిత్ర పోలిక'
+          )}
         />
         <DataSourceBadge
           source="DEMO"
-          label="DEMO / PLACEHOLDER DATA"
+          label={t('DEMO / PLACEHOLDER DATA', 'డెమో / ప్లేస్‌హోల్డర్ డేటా')}
           title="Replace with live Sentinel-2 L2A & DES Telangana Agriculture data after ground-truth training"
         />
       </div>
@@ -117,7 +122,7 @@ export default function CropMappingPage() {
       <Card>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">District (Telangana)</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('District (Telangana)', 'జిల్లా (తెలంగాణ)')}</label>
             <select
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
@@ -129,18 +134,18 @@ export default function CropMappingPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Season</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Season', 'సీజన్')}</label>
             <select
               value={season}
               onChange={(e) => setSeason(e.target.value)}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
             >
-              <option value="Kharif">Kharif</option>
-              <option value="Rabi">Rabi</option>
+              <option value="Kharif">{trSeason('Kharif')}</option>
+              <option value="Rabi">{trSeason('Rabi')}</option>
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Reference Year</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Reference Year', 'సంవత్సరం')}</label>
             <select
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
@@ -152,14 +157,14 @@ export default function CropMappingPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Nearby Radius</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Nearby Radius', 'సమీప పరిధి')}</label>
             <select
               value={radiusKm}
               onChange={(e) => setRadiusKm(Number(e.target.value))}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
             >
               {[2, 5, 10, 20].map((r) => (
-                <option key={r} value={r}>{r} km</option>
+                <option key={r} value={r}>{r} {t('km', 'కి.మీ')}</option>
               ))}
             </select>
           </div>
@@ -170,14 +175,14 @@ export default function CropMappingPage() {
                 checked={showNearbyRing}
                 onChange={(e) => setShowNearbyRing(e.target.checked)}
               />
-              Show radius ring
+              {t('Show radius ring', 'పరిధి వలయం చూపు')}
             </label>
           </div>
         </div>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card title={`Classified Crop Map — ${district} (${season} 2025)`} className="lg:col-span-2">
+        <Card title={t(`Classified Crop Map — ${district} (${season} 2025)`, `పంట మ్యాప్ — ${district} (${trSeason(season)} 2025)`)} className="lg:col-span-2">
           {loading ? (
             <Skeleton className="h-[380px] w-full" />
           ) : (
@@ -231,26 +236,29 @@ export default function CropMappingPage() {
             {Object.entries(CROP_COLORS).map(([crop, color]) => (
               <span key={crop} className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: color }} />
-                {crop}
+                {trCrop(crop)}
               </span>
             ))}
           </div>
         </Card>
 
-        <Card title={`Nearby Crops (within ${radiusKm} km)`}>
+        <Card title={t(`Nearby Crops (within ${radiusKm} km)`, `సమీప పంటలు (${radiusKm} కి.మీ లోపల)`)}>
           {!nearby || nearby.distribution.length === 0 ? (
             <p className="text-sm text-gray-500">
-              No classified parcels within {radiusKm} km of the district center. Try increasing the radius to 10 km or 20 km.
+              {t(
+                `No classified parcels within ${radiusKm} km of the district center. Try increasing the radius to 10 km or 20 km.`,
+                `${radiusKm} కి.మీ పరిధిలో పంటలు లేవు. పరిధిని 10 కి.మీ లేదా 20 కి.మీ కు పెంచండి.`
+              )}
             </p>
           ) : (
             <div className="space-y-3">
               <p className="text-xs text-gray-500">
-                Total mapped area: <strong>{nearby.totalAreaHectares.toLocaleString('en-IN')} ha</strong>
+                {t('Total mapped area:', 'మొత్తం మ్యాప్ చేసిన విస్తీర్ణం:')} <strong>{nearby.totalAreaHectares.toLocaleString('en-IN')} ha</strong>
               </p>
               {nearby.distribution.map((item) => (
                 <div key={item.crop}>
                   <div className="mb-1 flex justify-between text-xs font-medium">
-                    <span>{item.crop}</span>
+                    <span>{trCrop(item.crop)}</span>
                     <span>{item.percentage}% ({item.areaHectares.toLocaleString('en-IN')} ha)</span>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
@@ -269,7 +277,7 @@ export default function CropMappingPage() {
         </Card>
       </div>
 
-      <Card title={`5-Year Historical Crop Area Comparison — ${district} (${season}, hectares)`}>
+      <Card title={t(`5-Year Historical Crop Area Comparison — ${district} (${season}, hectares)`, `5 ఏళ్ల పంట విస్తీర్ణ పోలిక — ${district} (${trSeason(season)}, హెక్టార్లు)`)}>
         {loading ? (
           <Skeleton className="h-72 w-full" />
         ) : (

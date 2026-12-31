@@ -12,6 +12,7 @@ import {
   AssistantWidget,
 } from '../components/DashboardWidgets'
 import { Skeleton } from '../components/ui'
+import { useLanguage } from '../context/LanguageContext'
 import {
   dashboardService,
   fieldService,
@@ -42,6 +43,7 @@ const demoFields: Field[] = [
 ]
 
 export default function DashboardPage() {
+  const { t } = useLanguage()
   const [stats, setStats] = useState<DashboardStats>(demoStats)
   const [fields, setFields] = useState<Field[]>(demoFields)
   const [weather, setWeather] = useState<WeatherResponse>()
@@ -82,47 +84,47 @@ export default function DashboardPage() {
         ) : (
           <>
             <KpiCard
-              title="Total Farms"
+              title={t('Total Farms', 'మొత్తం పొలాలు')}
               value={stats.totalFarms}
-              subtitle="Active farms"
+              subtitle={t('Active farms', 'క్రియాశీల పొలాలు')}
               change={stats.farmsChangePercent}
-              changeLabel="vs last month"
+              changeLabel={t('vs last month', 'గత నెలతో పోలిస్తే')}
               icon={<MapPinned className="h-5 w-5" />}
             />
             <KpiCard
-              title="Total Fields"
+              title={t('Total Fields', 'మొత్తం క్షేత్రాలు')}
               value={stats.totalFields}
-              subtitle="Active fields"
+              subtitle={t('Active fields', 'క్రియాశీల క్షేత్రాలు')}
               change={stats.fieldsChangePercent}
-              changeLabel="vs last month"
+              changeLabel={t('vs last month', 'గత నెలతో పోలిస్తే')}
               icon={<Layers className="h-5 w-5" />}
               iconBg="bg-emerald-50 text-emerald-700"
             />
             <KpiCard
-              title="Total Crops"
+              title={t('Total Crops', 'మొత్తం పంటలు')}
               value={stats.totalCrops}
-              subtitle="Crop varieties"
+              subtitle={t('Crop varieties', 'పంట రకాలు')}
               change={stats.cropsChangePercent}
-              changeLabel="vs last month"
+              changeLabel={t('vs last month', 'గత నెలతో పోలిస్తే')}
               icon={<Sprout className="h-5 w-5" />}
               iconBg="bg-lime-50 text-lime-700"
             />
             <KpiCard
-              title="Soil Moisture"
+              title={t('Soil Moisture', 'నేల తేమ')}
               value={`${stats.soilMoisture}%`}
-              subtitle="Average moisture"
+              subtitle={t('Average moisture', 'సగటు తేమ')}
               change={stats.moistureChangePercent}
-              changeLabel="vs yesterday"
+              changeLabel={t('vs yesterday', 'నిన్నటితో పోలిస్తే')}
               icon={<Droplets className="h-5 w-5" />}
               iconBg="bg-sky-50 text-sky-700"
             />
             <KpiCard
-              title="Pending Tasks"
+              title={t('Pending Tasks', 'పెండింగ్ పనులు')}
               value={stats.pendingTasks}
-              subtitle="Requires attention"
+              subtitle={t('Requires attention', 'శ్రద్ధ అవసరం')}
               icon={<ListTodo className="h-5 w-5" />}
               iconBg="bg-amber-50 text-amber-700"
-              footerLink={{ label: 'View all tasks →', to: '/alerts' }}
+              footerLink={{ label: t('View all tasks →', 'అన్ని పనులు చూడండి →'), to: '/alerts' }}
             />
           </>
         )}

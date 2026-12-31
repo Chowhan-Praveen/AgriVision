@@ -4,6 +4,7 @@ import { Award, Calculator, Truck } from 'lucide-react'
 import { Button, Card, Input } from './ui'
 import { DataSourceBadge } from './DataSourceBadge'
 import { api } from '../services/api'
+import { useLanguage } from '../context/LanguageContext'
 import { useToast } from '../context/ToastContext'
 
 interface MarketComparisonRow {
@@ -52,6 +53,7 @@ const VEHICLE_RATES: Record<string, number> = {
 }
 
 export default function MarketIntelligencePanel() {
+  const { t, cropName: trCrop } = useLanguage()
   const { toast } = useToast()
   const [originIdx, setOriginIdx] = useState(0)
   const [crop, setCrop] = useState('Paddy')
@@ -98,12 +100,12 @@ export default function MarketIntelligencePanel() {
   return (
     <div className="space-y-5">
       <Card
-        title="Transportation-Aware Market Comparison (Telangana Mandis)"
-        action={<DataSourceBadge source="DEMO" label="DEMO MANDI PRICES" title="Set DATA_GOV_IN_API_KEY for live Agmarknet data" />}
+        title={t('Transportation-Aware Market Comparison (Telangana Mandis)', 'రవాణా ఖర్చుతో మార్కెట్ పోలిక (తెలంగాణ మండిలు)')}
+        action={<DataSourceBadge source="DEMO" label={t('DEMO MANDI PRICES', 'డెమో మండి ధరలు')} title="Set DATA_GOV_IN_API_KEY for live Agmarknet data" />}
       >
         <form onSubmit={onCompare} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Farm Location</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Farm Location', 'పొలం ప్రాంతం')}</label>
             <select value={originIdx} onChange={(e) => setOriginIdx(Number(e.target.value))} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900">
               {ORIGINS.map((o, i) => (
                 <option key={o.label} value={i}>{o.label}, Telangana</option>
@@ -111,33 +113,33 @@ export default function MarketIntelligencePanel() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Crop</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Crop', 'పంట')}</label>
             <select value={crop} onChange={(e) => setCrop(e.target.value)} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900">
               {['Paddy', 'Cotton', 'Maize', 'Chili', 'Tomato', 'Red Gram'].map((c) => (
-                <option key={c} value={c}>{c}</option>
+                <option key={c} value={c}>{trCrop(c)}</option>
               ))}
             </select>
           </div>
-          <Input label="Quantity (quintals)" type="number" step="0.5" value={quantityQtl} onChange={(e) => setQuantityQtl(e.target.value)} />
+          <Input label={t('Quantity (quintals)', 'పరిమాణం (క్వింటాళ్లు)')} type="number" step="0.5" value={quantityQtl} onChange={(e) => setQuantityQtl(e.target.value)} />
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Vehicle Type</label>
+            <label className="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">{t('Vehicle Type', 'వాహనం రకం')}</label>
             <select value={vehicleType} onChange={(e) => onVehicleChange(e.target.value)} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900">
               {Object.keys(VEHICLE_RATES).map((v) => (
                 <option key={v} value={v}>{v}</option>
               ))}
             </select>
           </div>
-          <Input label="Transport Cost (₹/km)" type="number" value={costPerKm} onChange={(e) => setCostPerKm(e.target.value)} />
-          <Input label="Loading / Other Costs (₹)" type="number" value={loadingOtherCost} onChange={(e) => setLoadingOtherCost(e.target.value)} />
-          <Input label="Max Travel Distance (km)" type="number" value={maxDistanceKm} onChange={(e) => setMaxDistanceKm(e.target.value)} />
+          <Input label={t('Transport Cost (₹/km)', 'రవాణా ఖర్చు (₹/కి.మీ)')} type="number" value={costPerKm} onChange={(e) => setCostPerKm(e.target.value)} />
+          <Input label={t('Loading / Other Costs (₹)', 'లోడింగ్ / ఇతర ఖర్చులు (₹)')} type="number" value={loadingOtherCost} onChange={(e) => setLoadingOtherCost(e.target.value)} />
+          <Input label={t('Max Travel Distance (km)', 'గరిష్ట ప్రయాణ దూరం (కి.మీ)')} type="number" value={maxDistanceKm} onChange={(e) => setMaxDistanceKm(e.target.value)} />
           <div className="flex flex-col justify-end gap-2">
             <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300">
               <input type="checkbox" checked={roundTrip} onChange={(e) => setRoundTrip(e.target.checked)} />
-              Include return trip cost
+              {t('Include return trip cost', 'తిరిగి వచ్చే ఖర్చు కలుపు')}
             </label>
             <Button type="submit" loading={loading} className="w-full">
               <Calculator className="mr-1.5 h-4 w-4" />
-              Find Best Mandi
+              {t('Find Best Mandi', 'ఉత్తమ మండి వెతకండి')}
             </Button>
           </div>
         </form>
@@ -151,7 +153,7 @@ export default function MarketIntelligencePanel() {
                 <Award className="mt-1 h-7 w-7 text-emerald-700 dark:text-emerald-400" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                    Recommended Best Practical Destination
+                    {t('Recommended Best Practical Destination', 'అత్యధిక నికర లాభం ఇచ్చే ఉత్తమ మార్కెట్')}
                   </p>
                   <p className="text-xl font-bold text-gray-900 dark:text-white">
                     {result.recommendedMarket.marketName} ({result.recommendedMarket.district})
@@ -163,7 +165,7 @@ export default function MarketIntelligencePanel() {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xs text-gray-500">Estimated Net Return</p>
+                <p className="text-xs text-gray-500">{t('Estimated Net Return', 'అంచనా నికర ఆదాయం')}</p>
                 <p className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">
                   ₹{result.recommendedMarket.netReturnInr.toLocaleString('en-IN')}
                 </p>

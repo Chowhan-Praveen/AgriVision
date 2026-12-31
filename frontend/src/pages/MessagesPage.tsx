@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import { MessageSquare, Search, Send } from 'lucide-react'
 import {
   Badge,
@@ -95,6 +96,7 @@ const demoConversations: Conversation[] = [
 ]
 
 export default function MessagesPage() {
+  const { t } = useLanguage()
   const [conversations] = useState(demoConversations)
   const [activeId, setActiveId] = useState(demoConversations[0].id)
   const [query, setQuery] = useState('')
@@ -137,8 +139,8 @@ export default function MessagesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Messages"
-        subtitle="Inbox placeholder for advisor and peer conversations"
+        title={t('Messages', 'సందేశాలు')}
+        subtitle={t('Inbox for advisor and peer conversations', 'వ్యవసాయ సలహాదారులు & రైతులతో సంభాషణలు')}
       />
 
       <div className="grid gap-4 lg:grid-cols-5">

@@ -8,6 +8,7 @@ import {
   PageHeader,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { diseaseService } from '../services'
 import { getApiErrorMessage } from '../services/api'
 import type { DiseaseDetectionResult } from '../types'
@@ -37,6 +38,7 @@ const demoResult: DiseaseDetectionResult = {
 }
 
 export default function DiseaseDetectionPage() {
+  const { t } = useLanguage()
   const { toast } = useToast()
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -91,12 +93,12 @@ export default function DiseaseDetectionPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="AI Disease Detection"
-        subtitle="Upload a crop leaf image for instant disease diagnosis"
+        title={t('AI Disease Detection', 'AI తెగులు గుర్తింపు')}
+        subtitle={t('Upload a crop leaf image for instant disease diagnosis', 'తెగులు గుర్తించడానికి ఆకు ఫోటోను అప్‌లోడ్ చేయండి')}
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Upload Image">
+        <Card title={t('Upload Image', 'ఫోటో అప్‌లోడ్ చేయండి')}>
           <div
             onDragOver={(e) => {
               e.preventDefault()
@@ -122,8 +124,8 @@ export default function DiseaseDetectionPage() {
                 <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
                   <Upload className="h-6 w-6" />
                 </div>
-                <p className="font-medium text-gray-900">Drag & drop leaf image here</p>
-                <p className="mt-1 text-sm text-gray-500">or click to browse (JPG, PNG, WEBP)</p>
+                <p className="font-medium text-gray-900">{t('Drag & drop leaf image here', 'ఆకు ఫోటోను ఇక్కడ డ్రాగ్ & డ్రాప్ చేయండి')}</p>
+                <p className="mt-1 text-sm text-gray-500">{t('or click to browse (JPG, PNG, WEBP)', 'లేదా క్లిక్ చేసి ఎంచుకోండి (JPG, PNG, WEBP)')}</p>
               </>
             )}
             <input
@@ -143,16 +145,16 @@ export default function DiseaseDetectionPage() {
               </p>
             )}
             <Button variant="outline" onClick={() => inputRef.current?.click()}>
-              Choose File
+              {t('Choose File', 'ఫోటో ఎంచుకోండి')}
             </Button>
             <Button loading={analyzing} onClick={analyze} disabled={!file}>
               <Sparkles className="h-4 w-4" />
-              Analyze
+              {t('Analyze', 'విశ్లేషించండి')}
             </Button>
           </div>
         </Card>
 
-        <Card title="Detection Result">
+        <Card title={t('Detection Result', 'విశ్లేషణ ఫలితం')}>
           {analyzing ? (
             <div className="flex min-h-[280px] flex-col items-center justify-center gap-3 text-brand-700">
               <Loader2 className="h-10 w-10 animate-spin" />

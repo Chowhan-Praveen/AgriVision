@@ -11,6 +11,7 @@ import {
   Skeleton,
 } from '../components/ui'
 import { marketService } from '../services'
+import { useLanguage } from '../context/LanguageContext'
 import type { MarketPrice } from '../types'
 
 const demoPrices: MarketPrice[] = [
@@ -62,6 +63,7 @@ const demoPrices: MarketPrice[] = [
 ]
 
 export default function MarketPricesPage() {
+  const { t, cropName: trCrop } = useLanguage()
   const [prices, setPrices] = useState<MarketPrice[]>([])
   const [loading, setLoading] = useState(true)
   const [cropFilter, setCropFilter] = useState('ALL')
@@ -97,8 +99,8 @@ export default function MarketPricesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Market Prices"
-        subtitle="Latest wholesale rates across regional markets"
+        title={t('Market Prices', 'మార్కెట్ ధరలు')}
+        subtitle={t('Latest wholesale rates across regional markets', 'ప్రాంతీయ మార్కెట్లలో తాజా హోల్‌సేల్ ధరలు')}
         actions={
           <Select
             value={cropFilter}
@@ -107,7 +109,7 @@ export default function MarketPricesPage() {
           >
             {crops.map((c) => (
               <option key={c} value={c}>
-                {c === 'ALL' ? 'All crops' : c}
+                {c === 'ALL' ? t('All crops', 'అన్ని పంటలు') : trCrop(c)}
               </option>
             ))}
           </Select>
@@ -153,7 +155,7 @@ export default function MarketPricesPage() {
 
       <MarketTrendChart />
 
-      <Card title="Price Table">
+      <Card title={t('Price Table', 'ధరల పట్టిక')}>
         {loading ? (
           <Skeleton className="h-40" />
         ) : (
@@ -161,11 +163,11 @@ export default function MarketPricesPage() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
                 <tr>
-                  <th className="pb-3 font-medium">Crop</th>
-                  <th className="pb-3 font-medium">Price</th>
-                  <th className="pb-3 font-medium">Change</th>
-                  <th className="pb-3 font-medium">Market</th>
-                  <th className="pb-3 font-medium">Updated</th>
+                  <th className="pb-3 font-medium">{t('Crop', 'పంట')}</th>
+                  <th className="pb-3 font-medium">{t('Price', 'ధర')}</th>
+                  <th className="pb-3 font-medium">{t('Change', 'మార్పు')}</th>
+                  <th className="pb-3 font-medium">{t('Market', 'మార్కెట్')}</th>
+                  <th className="pb-3 font-medium">{t('Updated', 'తాజా సమయం')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">

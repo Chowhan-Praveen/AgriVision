@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import {
   Bar,
   BarChart,
@@ -142,6 +143,7 @@ const reportData: Record<
 }
 
 export default function ReportsPage() {
+  const { t } = useLanguage()
   const { toast } = useToast()
   const [type, setType] = useState<ReportType>('farm')
   const [generated, setGenerated] = useState(false)
@@ -161,8 +163,8 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports"
-        subtitle="Generate performance summaries for farms, crops, and operations"
+        title={t('Reports', 'నివేదికలు')}
+        subtitle={t('Generate performance summaries for farms, crops, and operations', 'పొలాలు, పంటలు & దిగుబడి పనితీరు నివేదికలను రూపొందించండి')}
         actions={
           <div className="flex flex-wrap gap-2">
             <Select

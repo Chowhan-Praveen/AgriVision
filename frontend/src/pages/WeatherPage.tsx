@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { Badge, Card, PageHeader, Skeleton } from '../components/ui'
 import { DataSourceBadge } from '../components/DataSourceBadge'
+import { useLanguage } from '../context/LanguageContext'
 import { api } from '../services/api'
 import { weatherService } from '../services'
 import type { WeatherResponse } from '../types'
@@ -59,6 +60,7 @@ function WeatherIcon({ condition, className = 'h-6 w-6' }: { condition: string; 
 }
 
 export default function WeatherPage() {
+  const { t } = useLanguage()
   const [weather, setWeather] = useState<WeatherResponse>(demoWeather)
   const [dataSource, setDataSource] = useState<'LIVE' | 'DEMO'>('DEMO')
   const [loading, setLoading] = useState(true)
@@ -149,7 +151,7 @@ export default function WeatherPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <PageHeader title="Weather & Forecast" subtitle="Localized conditions for farm planning" />
+        <PageHeader title={t('Weather & Forecast', 'వాతావరణం & సూచన')} subtitle={t('Localized conditions for farm planning', 'పొలం ప్రణాళిక కోసం స్థానిక వాతావరణం')} />
         <Skeleton className="h-48" />
         <Skeleton className="h-40" />
       </div>
@@ -162,12 +164,16 @@ export default function WeatherPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <PageHeader
-          title="Weather & Forecast"
-          subtitle={`Localized conditions for ${location}`}
+          title={t('Weather & Forecast', 'వాతావరణం & సూచన')}
+          subtitle={t(`Localized conditions for ${location}`, `${location} కోసం స్థానిక వాతావరణ వివరాలు`)}
         />
         <DataSourceBadge
           source={dataSource}
-          label={dataSource === 'LIVE' ? 'LIVE DATA (OPEN-METEO)' : 'DEMO DATA (OFFLINE FALLBACK)'}
+          label={
+            dataSource === 'LIVE'
+              ? t('LIVE DATA (OPEN-METEO)', 'లైవ్ డేటా (OPEN-METEO)')
+              : t('DEMO DATA (OFFLINE FALLBACK)', 'డెమో డేటా (ఆఫ్‌లైన్)')
+          }
         />
       </div>
 
@@ -190,31 +196,31 @@ export default function WeatherPage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl bg-white/10 px-3 py-2 backdrop-blur">
               <p className="flex items-center gap-1.5 text-xs text-sky-100">
-                <Droplets className="h-3.5 w-3.5" /> Humidity
+                <Droplets className="h-3.5 w-3.5" /> {t('Humidity', 'తేమ')}
               </p>
               <p className="mt-1 font-semibold">{current.humidity}%</p>
             </div>
             <div className="rounded-xl bg-white/10 px-3 py-2 backdrop-blur">
               <p className="flex items-center gap-1.5 text-xs text-sky-100">
-                <Wind className="h-3.5 w-3.5" /> Wind
+                <Wind className="h-3.5 w-3.5" /> {t('Wind', 'గాలి వేగం')}
               </p>
               <p className="mt-1 font-semibold">{current.windSpeed} km/h</p>
             </div>
             <div className="rounded-xl bg-white/10 px-3 py-2 backdrop-blur">
               <p className="flex items-center gap-1.5 text-xs text-sky-100">
-                <CloudRain className="h-3.5 w-3.5" /> Rainfall
+                <CloudRain className="h-3.5 w-3.5" /> {t('Rainfall', 'వర్షపాతం')}
               </p>
               <p className="mt-1 font-semibold">{current.rainfall} mm</p>
             </div>
             <div className="rounded-xl bg-white/10 px-3 py-2 backdrop-blur">
-              <p className="text-xs text-sky-100">Rain chance</p>
+              <p className="text-xs text-sky-100">{t('Rain chance', 'వర్షం అవకాశం')}</p>
               <p className="mt-1 font-semibold">{current.rainProbability ?? 0}%</p>
             </div>
           </div>
         </div>
       </Card>
 
-      <Card title="7-Day Forecast">
+      <Card title={t('7-Day Forecast', '7 రోజుల వాతావరణ అంచనా')}>
         <div className="grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {forecast.slice(0, 7).map((day) => (
             <div
@@ -227,14 +233,14 @@ export default function WeatherPage() {
               </div>
               <p className="text-lg font-semibold text-gray-900">{Math.round(day.temperature)}°</p>
               <p className="mt-1 text-[11px] text-gray-500">{day.condition}</p>
-              <p className="mt-2 text-xs text-sky-700">{day.rainProbability ?? 0}% rain</p>
+              <p className="mt-2 text-xs text-sky-700">{day.rainProbability ?? 0}% {t('rain', 'వర్షం')}</p>
             </div>
           ))}
         </div>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Farming Recommendations">
+        <Card title={t('Farming Recommendations', 'వ్యవసాయ సూచనలు')}>
           <ul className="space-y-3">
             {recommendations.map((rec) => (
               <li key={rec} className="flex gap-3 rounded-xl bg-brand-50/70 p-3 text-sm text-gray-800">
@@ -245,9 +251,9 @@ export default function WeatherPage() {
           </ul>
         </Card>
 
-        <Card title="Weather Alerts">
+        <Card title={t('Weather Alerts', 'వాతావరణ హెచ్చరికలు')}>
           {alerts.length === 0 ? (
-            <p className="text-sm text-gray-500">No active weather alerts.</p>
+            <p className="text-sm text-gray-500">{t('No active weather alerts.', 'ప్రస్తుతం వాతావరణ హెచ్చరికలు లేవు.')}</p>
           ) : (
             <ul className="space-y-3">
               {alerts.map((alert) => (

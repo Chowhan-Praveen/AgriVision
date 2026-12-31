@@ -10,6 +10,7 @@ import {
   statusTone,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { fieldService, irrigationService } from '../services'
 import { getApiErrorMessage } from '../services/api'
 import type { Field, IrrigationRecommendation } from '../types'
@@ -36,6 +37,7 @@ const demoRecommendation = (fieldId: number, fieldName: string): IrrigationRecom
 })
 
 export default function IrrigationPage() {
+  const { t } = useLanguage()
   const { toast } = useToast()
   const [fields, setFields] = useState<Field[]>(demoFields)
   const [fieldId, setFieldId] = useState(1)
@@ -109,8 +111,8 @@ export default function IrrigationPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Irrigation Management"
-        subtitle="Smart watering recommendations based on soil and weather"
+        title={t('Irrigation Management', 'నీటిపారుదల నిర్వహణ')}
+        subtitle={t('Smart watering recommendations based on soil and weather', 'నేల తేమ మరియు వాతావరణం ఆధారంగా నీటిపారుదల సూచనలు')}
         actions={
           <Select
             value={String(fieldId)}
@@ -161,7 +163,7 @@ export default function IrrigationPage() {
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
                 <Droplets className="h-8 w-8" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900">Start Irrigation</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{t('Start Irrigation', 'నీటిపారుదల ప్రారంభించండి')}</h3>
               <p className="mt-2 text-sm text-gray-500">
                 Trigger a {data.recommendedMinutes}-minute cycle for {data.fieldName}.
               </p>

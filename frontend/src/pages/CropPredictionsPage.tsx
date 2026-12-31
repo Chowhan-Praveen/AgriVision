@@ -19,6 +19,7 @@ import {
   Skeleton,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { fieldService, yieldService } from '../services'
 import type { Field, YieldPredictionResult } from '../types'
 
@@ -49,6 +50,7 @@ const demoResult: YieldPredictionResult = {
 }
 
 export default function CropPredictionsPage() {
+  const { t } = useLanguage()
   const { toast } = useToast()
   const [fields, setFields] = useState<Field[]>(demoFields)
   const [loading, setLoading] = useState(false)
@@ -111,12 +113,12 @@ export default function CropPredictionsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Crop Predictions"
-        subtitle="Estimate seasonal yield from field and climate inputs"
+        title={t('Crop Predictions', 'పంట దిగుబడి అంచనా')}
+        subtitle={t('Estimate seasonal yield from field and climate inputs', 'పొలం మరియు వాతావరణ వివరాల ఆధారంగా దిగుబడి అంచనా')}
       />
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <Card title="Prediction Inputs" className="lg:col-span-2">
+        <Card title={t('Prediction Inputs', 'అంచనా వివరాలు')} className="lg:col-span-2">
           <div className="space-y-3">
             <Input
               label="Crop"
@@ -181,7 +183,7 @@ export default function CropPredictionsPage() {
               />
             </div>
             <Button className="w-full" loading={loading} onClick={predict}>
-              Predict Yield
+              {t('Predict Yield', 'దిగుబడి అంచనా వేయండి')}
             </Button>
           </div>
         </Card>

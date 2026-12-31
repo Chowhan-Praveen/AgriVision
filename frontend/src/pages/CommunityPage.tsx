@@ -7,6 +7,7 @@ import {
   PageHeader,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 
 interface Post {
   id: number
@@ -69,6 +70,7 @@ const demoPosts: Post[] = [
 ]
 
 export default function CommunityPage() {
+  const { t } = useLanguage()
   const { toast } = useToast()
   const [posts, setPosts] = useState(demoPosts)
   const [composer, setComposer] = useState('')
@@ -95,8 +97,8 @@ export default function CommunityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Farmers Community"
-        subtitle="Tips, market notes, and peer advice from growers nearby"
+        title={t('Farmers Community', 'రైతు సంఘం')}
+        subtitle={t('Tips, market notes, and peer advice from growers nearby', 'సమీప రైతుల సలహాలు, మార్కెట్ విషయాలు & అనుభవాలు')}
       />
 
       <Card>

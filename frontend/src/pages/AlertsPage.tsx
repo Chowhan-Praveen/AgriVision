@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import {
   AlertTriangle,
   Bell,
@@ -89,6 +90,7 @@ function formatTime(ts: string) {
 }
 
 export default function AlertsPage() {
+  const { t } = useLanguage()
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [loading, setLoading] = useState(true)
   const [severity, setSeverity] = useState<AlertSeverity | 'ALL'>('ALL')
@@ -119,8 +121,8 @@ export default function AlertsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Alerts & Notifications"
-        subtitle="Operational warnings, weather advisories, and system events"
+        title={t('Alerts & Notifications', 'హెచ్చరికలు & నోటిఫికేషన్లు')}
+        subtitle={t('Operational warnings, weather advisories, and system events', 'వ్యవసాయ హెచ్చరికలు, వాతావరణ సూచనలు & ముఖ్య సమాచారం')}
         actions={
           <Select
             value={severity}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Globe, Leaf, Lock, Mail, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import { useToast } from '../context/ToastContext'
 import { Button, Modal } from '../components/ui'
 import AuthBrandPanel from '../components/AuthBrandPanel'
@@ -38,6 +39,7 @@ function AppleIcon() {
 
 export default function LoginPage() {
   const { login } = useAuth()
+  const { lang, setLang, t } = useLanguage()
   const { toast } = useToast()
   const navigate = useNavigate()
   const [email, setEmail] = useState('pugalini@agrisense.com')
@@ -87,27 +89,42 @@ export default function LoginPage() {
               className="inline-flex items-center gap-1.5 text-base font-medium text-brand-700 hover:text-brand-800"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to home
+              {t('Back to home', 'హోమ్‌పేజీకి')}
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm font-medium text-gray-600">
-              <Globe className="h-3.5 w-3.5" />
-              English
-            </span>
+            <div className="inline-flex items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 p-0.5 text-xs font-semibold">
+              <Globe className="ml-1.5 h-3.5 w-3.5 text-brand-700" />
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded-md px-2 py-1 ${lang === 'en' ? 'bg-brand-700 text-white' : 'text-brand-800'}`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('te')}
+                className={`rounded-md px-2 py-1 ${lang === 'te' ? 'bg-brand-700 text-white' : 'text-brand-800'}`}
+              >
+                తెలుగు
+              </button>
+            </div>
           </div>
 
           <div className="mb-6 flex items-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-700">
               <Leaf className="h-4 w-4 text-white" />
             </div>
-            <span className="text-lg font-semibold tracking-tight text-gray-900">AgriSense</span>
+            <span className="text-lg font-semibold tracking-tight text-gray-900">AgriVision AI</span>
           </div>
 
-          <h2 className="text-4xl font-bold tracking-tight text-gray-900">Welcome back!</h2>
-          <p className="mt-2 text-base text-gray-500">Sign in to access your AgriSense dashboard</p>
+          <h2 className="text-4xl font-bold tracking-tight text-gray-900">{t('Welcome back!', 'స్వాగతం!')}</h2>
+          <p className="mt-2 text-base text-gray-500">
+            {t('Sign in to access your AgriVision AI dashboard', 'మీ AgriVision AI డాష్‌బోర్డ్‌లోకి సైన్ ఇన్ చేయండి')}
+          </p>
 
           <form onSubmit={onSubmit} className="mt-7 space-y-4">
             <label className="block space-y-1.5">
-              <span className="text-base font-medium text-gray-700">Email address</span>
+              <span className="text-base font-medium text-gray-700">{t('Email address', 'ఇమెయిల్ చిరునామా')}</span>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input
@@ -123,7 +140,7 @@ export default function LoginPage() {
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-base font-medium text-gray-700">Password</span>
+              <span className="text-base font-medium text-gray-700">{t('Password', 'పాస్‌వర్డ్')}</span>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input
@@ -152,19 +169,19 @@ export default function LoginPage() {
                 className="text-base font-medium text-brand-700 hover:text-brand-800"
                 onClick={() => setForgotOpen(true)}
               >
-                Forgot password?
+                {t('Forgot password?', 'పాస్‌వర్డ్ మర్చిపోయారా?')}
               </button>
             </div>
 
             <Button type="submit" loading={loading} className="w-full rounded-xl bg-brand-800 py-3.5 text-lg hover:bg-brand-900" size="lg">
-              Sign in
+              {t('Sign in', 'సైన్ ఇన్')}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
 
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-gray-200" />
-            <span className="text-sm font-medium text-gray-400">or continue with</span>
+            <span className="text-sm font-medium text-gray-400">{t('or continue with', 'లేదా కొనసాగండి')}</span>
             <span className="h-px flex-1 bg-gray-200" />
           </div>
 
@@ -196,9 +213,9 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-7 text-center text-base text-gray-500">
-            Don&apos;t have an account?{' '}
+            {t("Don't have an account?", 'ఖాతా లేదా?')}{' '}
             <Link to="/register" className="font-semibold text-brand-700 hover:text-brand-800">
-              Create account
+              {t('Create account', 'ఖాతా సృష్టించండి')}
             </Link>
           </p>
 
@@ -207,7 +224,7 @@ export default function LoginPage() {
               <User className="h-4 w-4" />
             </div>
             <p className="text-sm leading-relaxed text-brand-800">
-              <span className="font-semibold">Demo account:</span> pugalini@agrisense.com / password123
+              <span className="font-semibold">{t('Demo account:', 'డెమో ఖాతా:')}</span> pugalini@agrisense.com / password123
             </p>
           </div>
         </div>

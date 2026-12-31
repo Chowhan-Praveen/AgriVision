@@ -14,6 +14,7 @@ import {
   statusTone,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { cropService, fieldService } from '../services'
 import { getApiErrorMessage } from '../services/api'
 import type { Crop, Field, FieldStatus } from '../types'
@@ -43,6 +44,7 @@ const emptyForm: {
 
 export default function CropManagementPage() {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
   const [crops, setCrops] = useState<Crop[]>([])
@@ -165,8 +167,8 @@ export default function CropManagementPage() {
   return (
     <div>
       <PageHeader
-        title="Crop Management"
-        subtitle="Track planting, growth stages, and crop health"
+        title={t('Crop Management', 'పంట నిర్వహణ')}
+        subtitle={t('Track planting, growth stages, and crop health', 'విత్తన తేదీ, పెరుగుదల దశలు & పంట ఆరోగ్యాన్ని ట్రాక్ చేయండి')}
         actions={
           <Button onClick={openCreate}>
             <Plus className="h-4 w-4" />

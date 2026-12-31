@@ -8,9 +8,11 @@ import {
 } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function SettingsPage() {
   const { user, updateUser } = useAuth()
+  const { lang, setLang, t } = useLanguage()
   const { toast } = useToast()
 
   const [profile, setProfile] = useState({
@@ -95,7 +97,17 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Settings" subtitle="Manage your profile, alerts, and security" />
+      <PageHeader title={t('Settings', 'సెట్టింగ్‌లు')} subtitle={t('Manage your profile, language, alerts, and security', 'మీ ప్రొఫైల్, భాష, హెచ్చరికలు & భద్రతను నిర్వహించండి')} />
+      <Card title={t('Language / భాష', 'భాష / Language')}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant={lang === 'en' ? 'primary' : 'outline'} onClick={() => setLang('en')}>
+            English
+          </Button>
+          <Button variant={lang === 'te' ? 'primary' : 'outline'} onClick={() => setLang('te')}>
+            తెలుగు (Telugu)
+          </Button>
+        </div>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card

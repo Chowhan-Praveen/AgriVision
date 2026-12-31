@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import { useSearchParams } from 'react-router-dom'
 import {
   Activity,
@@ -84,6 +85,7 @@ function readingsToMetrics(readings: SensorReading[]): Partial<Metrics> {
 }
 
 export default function FieldMonitoringPage() {
+  const { t } = useLanguage()
   const { token } = useAuth()
   const [searchParams] = useSearchParams()
   const [fields, setFields] = useState<Field[]>([])
@@ -232,8 +234,8 @@ export default function FieldMonitoringPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Field Monitoring"
-        subtitle="Live sensor telemetry across your plots"
+        title={t('Field Monitoring', 'క్షేత్ర పర్యవేక్షణ')}
+        subtitle={t('Live sensor telemetry across your plots', 'మీ పొలాల్లో సెన్సార్ రీడింగ్‌ల ప్రత్యక్ష పర్యవేక్షణ')}
         actions={
           <div className="flex items-center gap-3">
             <Badge tone={live ? 'success' : 'neutral'}>{live ? 'Live' : 'Demo'}</Badge>

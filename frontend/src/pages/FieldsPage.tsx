@@ -14,6 +14,7 @@ import {
   statusTone,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { farmService, fieldService } from '../services'
 import { getApiErrorMessage } from '../services/api'
 import type { Farm, Field, FieldStatus } from '../types'
@@ -31,6 +32,7 @@ const emptyForm = {
 
 export default function FieldsPage() {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
   const [fields, setFields] = useState<Field[]>([])
@@ -163,8 +165,8 @@ export default function FieldsPage() {
   return (
     <div>
       <PageHeader
-        title="Fields"
-        subtitle="Browse and manage cultivated field plots"
+        title={t('Fields', 'క్షేత్రాలు')}
+        subtitle={t('Browse and manage cultivated field plots', 'మీ సాగు క్షేత్రాలను చూడండి మరియు నిర్వహించండి')}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Select

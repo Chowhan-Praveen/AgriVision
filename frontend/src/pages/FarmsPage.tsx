@@ -12,6 +12,7 @@ import {
   Skeleton,
 } from '../components/ui'
 import { useToast } from '../context/ToastContext'
+import { useLanguage } from '../context/LanguageContext'
 import { farmService } from '../services'
 import { getApiErrorMessage } from '../services/api'
 import type { Farm } from '../types'
@@ -25,6 +26,7 @@ const emptyForm = {
 
 export default function FarmsPage() {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
   const [farms, setFarms] = useState<Farm[]>([])
@@ -126,8 +128,8 @@ export default function FarmsPage() {
   return (
     <div>
       <PageHeader
-        title="My Farms"
-        subtitle="Manage your farm properties and land holdings"
+        title={t('My Farms', 'నా పొలాలు')}
+        subtitle={t('Manage your farm properties and land holdings', 'మీ పొలాలు మరియు భూమి వివరాలను నిర్వహించండి')}
         actions={
           <Button onClick={openCreate}>
             <Plus className="h-4 w-4" />
